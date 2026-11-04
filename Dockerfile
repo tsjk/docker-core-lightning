@@ -93,7 +93,7 @@ FROM --platform=${TARGETPLATFORM:-${BUILDPLATFORM}} debian:trixie-slim as builde
 ARG TARGETPLATFORM
 
 ARG MAKE_NPROC=0 \
-    LIGHTNINGD_VERSION=v26.06.9
+    LIGHTNINGD_VERSION=v26.06.10
 
 ENV DEBIAN_FRONTEND noninteractive
 
@@ -266,8 +266,8 @@ RUN --mount=type=cache,target=/root/.cargo/registry \
 
 # CLBOSS
 COPY ./clboss-patches/ /tmp/clboss-patches/
-ARG CLBOSS_GIT_HASH=48e0515cfcfe7163270c41957f021362d2af3a80 \
-      XREBALANCE_VERSION=v0.4.8
+ARG CLBOSS_GIT_HASH=d9bd39b9ac824afbea6e04a3087e4700834aa125 \
+      XREBALANCE_VERSION=v0.4.9
 RUN --mount=type=cache,target=/var/cache/apt \
     --mount=type=cache,target=/root/.cargo/registry \
     --mount=type=cache,target=/root/.cargo/git \
@@ -315,7 +315,7 @@ FROM --platform=${TARGETPLATFORM:-${BUILDPLATFORM}} node:26-trixie-slim as node-
 
 ARG TARGETPLATFORM
 
-ARG RTL_VERSION=0.15.15
+ARG RTL_VERSION=0.15.16
 
 ENV DEBIAN_FRONTEND noninteractive
 
@@ -359,7 +359,7 @@ FROM --platform=${TARGETPLATFORM:-${BUILDPLATFORM}} node:26-trixie-slim as final
 
 ARG TARGETPLATFORM
 
-ARG LIGHTNINGD_VERSION=v26.06.9 \
+ARG LIGHTNINGD_VERSION=v26.06.10 \
     LIGHTNINGD_UID=1001
 ENV LIGHTNINGD_HOME=/home/lightning
 ENV LIGHTNINGD_DATA=${LIGHTNINGD_HOME}/.lightning \
