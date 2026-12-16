@@ -93,7 +93,7 @@ FROM --platform=${TARGETPLATFORM:-${BUILDPLATFORM}} debian:trixie-slim as builde
 ARG TARGETPLATFORM
 
 ARG MAKE_NPROC=0 \
-    LIGHTNINGD_VERSION=v26.06.10
+    LIGHTNINGD_VERSION=v26.12
 
 ENV DEBIAN_FRONTEND noninteractive
 
@@ -168,7 +168,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
         pip3 install --resume-retries 128 uv
 
 # rust
-ENV RUST_VERSION=1.99.1 \
+ENV RUST_VERSION=1.100.1 \
     RUST_PROFILE=release \
     CARGO_OPTS=--profile=release \
     PATH=${PATH}:/root/.cargo/bin
@@ -266,8 +266,9 @@ RUN --mount=type=cache,target=/root/.cargo/registry \
 
 # CLBOSS
 COPY ./clboss-patches/ /tmp/clboss-patches/
-ARG CLBOSS_GIT_HASH=d9bd39b9ac824afbea6e04a3087e4700834aa125 \
-      XREBALANCE_VERSION=v0.4.9
+#                   v0.17.3
+ARG CLBOSS_GIT_HASH=95143781325172ff134c929e835bac524109c488 \
+      XREBALANCE_VERSION=v0.4.12
 RUN --mount=type=cache,target=/var/cache/apt \
     --mount=type=cache,target=/root/.cargo/registry \
     --mount=type=cache,target=/root/.cargo/git \
@@ -315,7 +316,7 @@ FROM --platform=${TARGETPLATFORM:-${BUILDPLATFORM}} node:26-trixie-slim as node-
 
 ARG TARGETPLATFORM
 
-ARG RTL_VERSION=0.15.16
+ARG RTL_VERSION=0.15.18
 
 ENV DEBIAN_FRONTEND noninteractive
 
@@ -359,7 +360,7 @@ FROM --platform=${TARGETPLATFORM:-${BUILDPLATFORM}} node:26-trixie-slim as final
 
 ARG TARGETPLATFORM
 
-ARG LIGHTNINGD_VERSION=v26.06.10 \
+ARG LIGHTNINGD_VERSION=v26.12 \
     LIGHTNINGD_UID=1001
 ENV LIGHTNINGD_HOME=/home/lightning
 ENV LIGHTNINGD_DATA=${LIGHTNINGD_HOME}/.lightning \
