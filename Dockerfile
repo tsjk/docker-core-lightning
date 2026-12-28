@@ -266,9 +266,9 @@ RUN --mount=type=cache,target=/root/.cargo/registry \
 
 # CLBOSS
 COPY ./clboss-patches/ /tmp/clboss-patches/
-#                   v0.17.3
-ARG CLBOSS_GIT_HASH=95143781325172ff134c929e835bac524109c488 \
-      XREBALANCE_VERSION=v0.4.12
+#                   v0.17.4
+ARG CLBOSS_GIT_HASH=f622c3aad3e135b03bc561365625f08a746e25b2 \
+      XREBALANCE_VERSION=v0.4.13
 RUN --mount=type=cache,target=/var/cache/apt \
     --mount=type=cache,target=/root/.cargo/registry \
     --mount=type=cache,target=/root/.cargo/git \
@@ -316,7 +316,7 @@ FROM --platform=${TARGETPLATFORM:-${BUILDPLATFORM}} node:26-trixie-slim as node-
 
 ARG TARGETPLATFORM
 
-ARG RTL_VERSION=0.15.18
+ARG RTL_VERSION=0.15.19
 
 ENV DEBIAN_FRONTEND noninteractive
 
